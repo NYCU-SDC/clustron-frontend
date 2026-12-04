@@ -478,6 +478,23 @@
     "SubmitNavLink": "Submit",
     "EnvModuleNavLink": "Environment Module"
   },
+  "jobSubmitTabs": {
+    "slurm": "Slurm",
+    "fpga": "FPGA"
+  },
+  "bitstreamUploadForm": {
+    "title": "Submit FPGA bitstream",
+    "selectFile": "Select file",
+    "noFileSelected": "No file selected",
+    "filesSelected": "{{count}} files selected",
+    "clear": "Clear",
+    "upload": "Upload",
+    "uploading": "Uploading…",
+    "uploadSuccess": "Uploaded {{count}} file(s)",
+    "uploadFail": "Failed to upload {{filename}}: {{reason}}",
+    "invalidType": "{{filename}} is not a supported bitstream file ({{extensions}})",
+    "removeFile": "Remove {{filename}}"
+  },
   "moduleCard": {
     "deleteConfirmTitle": "Delete Module Confirm",
     "deleteConfirmDescription": "Are you sure to remove environment module \"{{title}}\"?",

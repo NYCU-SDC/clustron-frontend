@@ -14,6 +14,8 @@ export default function JobLayout() {
     {
       to: `/jobs/submit`,
       label: t("jobsSideBar.SubmitNavLink"),
+      // Stay active on the sub-tabs, e.g. /jobs/submit/fpga.
+      end: false,
     },
     {
       to: `/jobs/environment-module`,
