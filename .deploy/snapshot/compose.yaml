@@ -14,6 +14,8 @@ services:
       - "traefik.http.routers.clustron-frontend-$VERSION.entrypoints=websecure"
       - "traefik.http.routers.clustron-frontend-$VERSION.tls=true"
       - "traefik.http.routers.clustron-frontend-$VERSION.tls.certresolver=cloudflare"
+      - "traefik.http.routers.clustron-frontend-$VERSION.tls.domains[0].main=clustron.sdc.nycu.club"
+      - "traefik.http.routers.clustron-frontend-$VERSION.tls.domains[0].sans=*.clustron.sdc.nycu.club"
 
 networks:
   traefik:
