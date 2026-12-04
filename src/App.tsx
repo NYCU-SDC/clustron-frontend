@@ -26,6 +26,8 @@ import UserConfiguration from "@/pages/admin/UserConfiguration";
 import SystemGroupConfiguration from "@/pages/admin/SystemGroupConfiguration";
 import BindCallback from "@/pages/BindCallback";
 import JobSubmitPage from "@/pages/JobSubmitPage";
+import JobSubmitForm from "@/components/jobs/JobSubmitForm";
+import BitstreamUploadForm from "@/components/jobs/BitstreamUploadForm";
 import JobLayout from "@/pages/layouts/JobLayout";
 import ResourceListPage from "@/pages/resource/ResourceList";
 import ErrorBoundary from "@/components/ErrorBoundary";
@@ -80,7 +82,10 @@ const App = () => {
 
             <Route path="/jobs" element={<JobLayout />}>
               <Route index element={<JobDashboard />} />
-              <Route path="submit" element={<JobSubmitPage />} />
+              <Route path="submit" element={<JobSubmitPage />}>
+                <Route index element={<JobSubmitForm />} />
+                <Route path="fpga" element={<BitstreamUploadForm />} />
+              </Route>
               <Route
                 path="environment-module"
                 element={<EnvironmentModulePage />}

@@ -68,6 +68,28 @@ describe("api function", () => {
       });
     });
 
+    it("should not set Content-Type for FormData bodies", async () => {
+      mockFetch.mockResolvedValue({
+        ok: true,
+        status: 201,
+        json: vi.fn().mockResolvedValue({}),
+      });
+      mockGetAccessToken.mockReturnValue("test-token");
+
+      const body = new FormData();
+      body.append("file", new File(["x"], "a.bit"));
+      await api("/upload", { method: "POST", body });
+
+      expect(mockFetch).toHaveBeenCalledWith(
+        expect.stringContaining("/upload"),
+        {
+          method: "POST",
+          body,
+          headers: { Authorization: "Bearer test-token" },
+        },
+      );
+    });
+
     it("should merge custom headers with default headers", async () => {
       const mockResponseData = { id: 1, name: "test" };
       mockFetch.mockResolvedValue({

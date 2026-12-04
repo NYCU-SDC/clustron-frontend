@@ -12,8 +12,12 @@ export async function api<T>(
 ): Promise<T> {
   const token = getAccessToken();
 
+  // A FormData body must not get an explicit Content-Type: the browser sets
+  // "multipart/form-data; boundary=..." itself, and overriding it drops the boundary.
+  const isFormData = options.body instanceof FormData;
+
   const headers: Record<string, string> = {
-    "Content-Type": "application/json",
+    ...(isFormData ? {} : { "Content-Type": "application/json" }),
     ...(options.headers as Record<string, string>),
   };
 

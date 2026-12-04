@@ -478,6 +478,23 @@
     "SubmitNavLink": "提交",
     "EnvModuleNavLink": "環境模組"
   },
+  "jobSubmitTabs": {
+    "slurm": "Slurm",
+    "fpga": "FPGA"
+  },
+  "bitstreamUploadForm": {
+    "title": "提交 FPGA bitstream",
+    "selectFile": "選擇檔案",
+    "noFileSelected": "尚未選擇檔案",
+    "filesSelected": "已選擇 {{count}} 個檔案",
+    "clear": "清除",
+    "upload": "上傳",
+    "uploading": "上傳中…",
+    "uploadSuccess": "已上傳 {{count}} 個檔案",
+    "uploadFail": "{{filename}} 上傳失敗：{{reason}}",
+    "invalidType": "{{filename}} 不是支援的 bitstream 檔案（{{extensions}}）",
+    "removeFile": "移除 {{filename}}"
+  },
   "moduleCard": {
     "deleteConfirmTitle": "確認刪除模組",
     "deleteConfirmDescription": "您確定要刪除環境模組「{{title}}」嗎？",
